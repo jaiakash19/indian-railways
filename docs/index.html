@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Documentation for Tamil Open Rails VHF Roleplay, a Tamil voice radio companion for Open Rails.">
+  <title>Tamil Open Rails VHF Roleplay | Documentation</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav-wrap">
+      <a class="brand" href="#home" aria-label="Tamil Open Rails VHF Roleplay home"><span aria-hidden="true">◆</span> Tamil Open Rails</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" aria-label="Primary navigation">
+        <a href="#overview">Overview</a><a href="#install">Install</a><a href="#roles">Roles</a><a href="#support">Support</a>
+        <a class="nav-github" href="https://github.com/jaiakash19/indian-railways">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <section id="home" class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">OPEN RAILS · TAMIL VOICE ROLEPLAY</p>
+          <h1>Bring clear Tamil radio dialogue to your Open Rails cab.</h1>
+          <p class="lead">A push-to-talk desktop companion that transcribes Tamil or Tanglish, reads available simulator telemetry, and speaks a concise roleplay reply.</p>
+          <div class="actions">
+            <a class="button primary" href="#install">Get started</a>
+            <a class="button secondary" href="https://github.com/jaiakash19/indian-railways">View source</a>
+          </div>
+        </div>
+        <aside class="radio-card" aria-label="Quick operating summary">
+          <p class="status"><span></span> Simulator companion</p>
+          <dl><div><dt>Transmit</dt><dd>Hold <kbd>V</kbd></dd></div><div><dt>Language</dt><dd>Tamil / Tanglish</dd></div><div><dt>Telemetry</dt><dd>Open Rails web API</dd></div><div><dt>Platform</dt><dd>Windows 10/11</dd></div></dl>
+        </aside>
+      </div>
+    </section>
+
+    <div class="safety"><div class="wrap"><strong>Simulation only.</strong> This application is not railway operating equipment. Never treat its responses as real-world authority; follow simulator signals and official procedures.</div></div>
+
+    <div class="wrap layout">
+      <aside class="toc" aria-label="On this page"><p>On this page</p><a href="#overview">Project overview</a><a href="#features">Features</a><a href="#install">Windows installation</a><a href="#voice">Tamil voice setup</a><a href="#openrails">Open Rails integration</a><a href="#roles">AI role documentation</a><a href="#demo">Demonstration</a><a href="#support">Help and FAQ</a><a href="#contributing">Contributing</a><a href="#policy">License &amp; privacy</a></aside>
+      <article>
+        <section id="overview">
+          <p class="eyebrow">01 · PROJECT OVERVIEW</p><h2>A focused radio companion</h2>
+          <p>Tamil Open Rails VHF Roleplay is a Python application for roleplaying short radio exchanges while driving an Open Rails activity. It listens while you hold <kbd>V</kbd>, transcribes the recording with faster-whisper, checks available local Open Rails telemetry, and plays a Tamil reply.</p>
+          <p>The assistant may use NVIDIA NIM when an <code>NVIDIA_API_KEY</code> is privately configured. With no key, it remains usable with a cautious local fallback reply. The project keeps the last six exchanges only in the running process.</p>
+        </section>
+        <section id="features">
+          <p class="eyebrow">02 · FEATURES</p><h2>What is included</h2>
+          <div class="cards"><div><h3>Push-to-talk radio</h3><p>Press and hold <kbd>V</kbd> to record; release to send. Brief radio tones mark start and end.</p></div><div><h3>Tamil speech path</h3><p>Uses Tamil faster-whisper transcription and Edge Tamil neural speech voices.</p></div><div><h3>Simulator context</h3><p>Reads the local HUD and Track Monitor APIs when they are available.</p></div><div><h3>Safe fallback</h3><p>When telemetry or cloud AI is unavailable, the reply says so and points back to signals and procedures.</p></div></div>
+        </section>
+        <section id="install">
+          <p class="eyebrow">03 · INSTALLATION · WINDOWS 11</p><h2>Install the companion</h2>
+          <ol><li>Install <a href="https://www.python.org/downloads/windows/">Python 3.10 or later</a>. During setup, enable the option to add Python to PATH.</li><li>Open PowerShell in the repository folder and install dependencies:<pre><code>python -m pip install -r requirements.txt</code></pre></li><li>Connect a working microphone and speakers. Allow microphone access if Windows asks.</li><li>Optional: copy <code>.env.example</code> to <code>.env</code> and set your own <code>NVIDIA_API_KEY</code>. Do not commit this file or share the key.</li><li>Start an Open Rails activity, then run:<pre><code>python .\tamil_railway_radio.py</code></pre></li></ol>
+          <p class="note"><strong>First use:</strong> the faster-whisper <code>small</code> model may take longer while it downloads. Windows may require elevated permission for the global keyboard hook.</p>
+        </section>
+        <section id="voice">
+          <p class="eyebrow">04 · TAMIL VOICE ASSISTANT</p><h2>Configure and operate voice</h2>
+          <ul><li>Speak Tamil or Tanglish after holding <kbd>V</kbd>.</li><li>Say “Station Master” to use the Station Master role. Say “Guard” or “Train Manager” to use the Train Manager role.</li><li>Station Master speech uses <code>ta-IN-ValluvarNeural</code>; Train Manager speech uses <code>ta-IN-PallaviNeural</code>.</li><li>The recognizer is configured for Tamil at 16 kHz on CPU with int8 compute.</li></ul>
+          <p>For optional cloud-generated replies, add your NVIDIA NIM key only to a local <code>.env</code> file. A missing, invalid, or failed key deliberately falls back to a local safety-oriented reply.</p>
+        </section>
+        <section id="openrails">
+          <p class="eyebrow">05 · OPEN RAILS INTEGRATION</p><h2>Enable simulator telemetry</h2>
+          <ol><li>In Open Rails, open <strong>Options → System</strong>.</li><li>Set the <strong>Web server port</strong> to <code>2150</code>, or set <code>OPEN_RAILS_PORT</code> in your local <code>.env</code> to match another port.</li><li>Start or resume an activity.</li><li>Confirm <code>http://localhost:2150/API/HUD/0</code> responds in a browser.</li></ol>
+          <p>The companion polls <code>/API/HUD/0</code> and tries <code>/API/TRACKMONITOR</code>, then <code>/API/TRACKMONITORDISPLAY</code> as a version fallback. Data can be partial and varies by Open Rails version and activity. The program never treats incomplete telemetry as permission to move.</p>
+        </section>
+        <section id="roles">
+          <p class="eyebrow">06 · AI ROLE DOCUMENTATION</p><h2>Roles in this release</h2>
+          <div class="role"><h3>AI Station Master <span class="badge">Available</span></h3><p>The default role. The response begins with <code>[STATION MASTER]</code>, uses the Station Master Tamil voice, and remains brief. It may refer to supplied simulator context but should state uncertainty rather than invent a clearance, signal, or authority.</p></div>
+          <div class="role"><h3>AI Train Manager <span class="badge">Available</span></h3><p>Selected when the spoken text includes “Guard,” “Train Manager,” or corresponding Tamil terms. Replies begin with <code>[TRAIN MANAGER]</code> and use the Train Manager Tamil voice.</p></div>
+          <div class="role unavailable"><h3>AI Railway Control Officer <span class="badge muted">Not implemented</span></h3><p>This repository has no Railway Control Officer role. It is documented here only to make the current scope clear; no controls, workflow, or authority are available.</p></div>
+          <div class="role unavailable"><h3>AI Technical Officer <span class="badge muted">Not implemented</span></h3><p>This repository has no Technical Officer role, diagnostics workflow, or maintenance guidance feature. Do not rely on this project for technical or safety-critical decisions.</p></div>
+        </section>
+        <section id="demo">
+          <p class="eyebrow">07 · SCREENSHOTS &amp; DEMONSTRATIONS</p><h2>Current demonstration</h2>
+          <p>No project screenshots or recorded demonstrations are published in this repository, so this site intentionally does not fabricate them. The observable interaction is:</p>
+          <ol class="timeline"><li><span>1</span>Run the script while Open Rails is active.</li><li><span>2</span>Hold <kbd>V</kbd>, say a short Tamil or Tanglish radio message, and release.</li><li><span>3</span>The console prints the tagged reply and the selected Tamil voice plays it.</li></ol>
+          <p>Contributions of real, privacy-safe screenshots or recordings are welcome through the repository.</p>
+        </section>
+        <section id="support">
+          <p class="eyebrow">08 · TROUBLESHOOTING &amp; FAQ</p><h2>Common questions</h2>
+          <details><summary>The <kbd>V</kbd> key does not record.</summary><p>Check that no other application captures the key, confirm the microphone works in Windows, and try running PowerShell with the permission needed for the global keyboard hook.</p></details>
+          <details><summary>Telemetry is unavailable.</summary><p>Confirm Open Rails is running an activity, the configured port matches, and the HUD URL responds. The companion can still issue a cautious fallback response.</p></details>
+          <details><summary>There is no Tamil reply audio.</summary><p>Check speakers, Windows audio output, and network access for Edge TTS. Review the console log for an audio or speech error.</p></details>
+          <details><summary>Do I need an NVIDIA API key?</summary><p>No. A key enables cloud-generated replies; without one, the app intentionally uses its local fallback response.</p></details>
+          <details><summary>Can this give real railway instructions?</summary><p>No. It is explicitly a simulator roleplay companion, not operating equipment or authority.</p></details>
+          <p>Still stuck? <a href="https://github.com/jaiakash19/indian-railways/issues">Open an issue on GitHub</a> with your Windows version, Python version, Open Rails version, and a redacted console error.</p>
+        </section>
+        <section id="contributing">
+          <p class="eyebrow">09 · CONTRIBUTING</p><h2>Help improve the project</h2>
+          <ol><li>Open an issue before substantial work so the proposal can be discussed.</li><li>Create a focused branch and keep secrets, recordings with personal information, and generated cache files out of commits.</li><li>Test the changed Python behavior and, for documentation changes, open <code>docs/index.html</code> locally in a browser.</li><li>Submit a pull request that explains the user-facing change and any testing performed.</li></ol>
+          <p><a href="https://github.com/jaiakash19/indian-railways/issues">Issues</a> · <a href="https://github.com/jaiakash19/indian-railways/releases">Releases</a> · Discussions are not currently enabled for this repository.</p>
+        </section>
+        <section id="policy">
+          <p class="eyebrow">10 · LICENSE &amp; PRIVACY</p><h2>Project policy</h2>
+          <h3>License</h3><p>No license file is currently present in this repository. Until the maintainer adds one, do not assume permission beyond the rights granted by applicable law. Contact the maintainer for reuse terms.</p>
+          <h3>Privacy</h3><p>This static documentation website has no forms, analytics, trackers, or embedded third-party media. The local application records microphone audio only while <kbd>V</kbd> is held and processes it to produce a transmission. When configured, the transcript, recent in-memory conversation context, and available simulator telemetry are sent to NVIDIA NIM for reply generation. Do not include personal, confidential, or real operational information in transmissions. API keys belong only in a private local <code>.env</code> file and must never be committed.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer><div class="wrap"><p>Tamil Open Rails VHF Roleplay · Documentation source is part of this repository.</p><a href="https://github.com/jaiakash19/indian-railways">Repository</a></div></footer>
+</body>
+</html>

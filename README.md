@@ -61,3 +61,22 @@ for the global keyboard hook.
 - AI: NVIDIA NIM OpenAI-compatible API, model
   `nvidia/nemotron-3.5-lightning-30b-a3b`. The last six exchanges are retained
   in memory for the running session.
+
+## Documentation website and GitHub Pages
+
+The public documentation site lives in [`docs/index.html`](docs/index.html). It
+describes the functionality currently present in this repository, including
+Windows installation, Tamil voice configuration, Open Rails telemetry, privacy,
+and the simulator-only safety boundary.
+
+To enable the included GitHub Pages deployment:
+
+1. Push the `main` branch containing `.github/workflows/deploy-pages.yml`.
+2. In the repository on GitHub, open **Settings > Pages**.
+3. Under **Build and deployment**, select **GitHub Actions** as the source.
+4. Push a change under `docs/` (or run **Deploy documentation to GitHub Pages**
+   from the Actions tab). GitHub will publish the site at the Pages URL shown by
+   that workflow.
+
+The workflow deploys only the static `docs/` directory. It does not deploy or
+modify the Python application, and it does not expose `.env` files or API keys.
