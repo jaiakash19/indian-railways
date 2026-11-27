@@ -1,0 +1,10 @@
+openai
+requests
+keyboard
+sounddevice
+scipy
+faster-whisper
+edge-tts
+pygame
+numpy
+python-dotenv
